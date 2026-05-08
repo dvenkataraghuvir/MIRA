@@ -57,7 +57,7 @@ class ImageContext(BaseModel):
 # Public function
 # ---------------------------------------------------------------------------
 
-CONTEXT_DIR = Path("/a/mm/data/reports/contexts")
+CONTEXT_DIR = Path("/a/mm/reports/contexts")
 
 
 def build_context(image_path: str, config: dict) -> dict:

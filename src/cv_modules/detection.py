@@ -17,7 +17,7 @@ from PIL import Image
 class ObjectDetector:
     """Loads the detection model specified in config and runs inference."""
 
-    ANNOTATED_DIR = Path("/a/mm/data/reports/annotated")
+    ANNOTATED_DIR = Path("/a/mm/reports/annotated")
 
     def __init__(self, config: dict) -> None:
         self.config = config

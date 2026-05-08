@@ -38,9 +38,9 @@
             }
           },
           {
-            "name": "mira-data",
+            "name": "mira-models",
             "hostPath": {
-              "path": "/shared/local/data/a-group-automl/data"
+              "path": "/shared/local/data/a-group-automl/data/MIRA/hf_cache"
             }
           }
         ],
@@ -50,7 +50,7 @@
             "image": "abrainone/ai-linux:cu12.6.3-latest",
             "command": ["/bin/bash", "-c"],
             "args": [
-              "export HF_HOME=/a/mm/data/hf_cache && export TRANSFORMERS_CACHE=/a/mm/data/hf_cache && cd /a/mm && pip install -r /a/mm/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126 --quiet && python evaluation/run_eval.py --predictions /a/mm/data/reports/predictions.jsonl --references /a/mm/data/references/references.jsonl --output /a/mm/data/reports/ablation_metrics.json"
+              "mkdir -p /a/mm/data/hf_cache /a/mm/logs /a/mm/reports /a/mm/checkpoints && export HF_HOME=/a/mm/data/hf_cache && export TRANSFORMERS_CACHE=/a/mm/data/hf_cache && cd /a/mm && pip install -r /a/mm/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126 --quiet && python evaluation/run_eval.py --predictions /a/mm/reports/predictions.jsonl --references /a/mm/reports/references.jsonl --output /a/mm/reports/ablation_metrics.json"
             ],
             "resources": {
               "requests": {
@@ -74,8 +74,8 @@
                 "mountPath": "/a/mm"
               },
               {
-                "name": "mira-data",
-                "mountPath": "/a/mm/data"
+                "name": "mira-models",
+                "mountPath": "/a/mm/data/hf_cache"
               }
             ],
             "env": [

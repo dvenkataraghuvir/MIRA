@@ -7,14 +7,22 @@ dist/
 build/
 .DS_Store
 wandb/
-logs/
+
+# Output directories — content ignored, folder structure tracked via .gitkeep
+logs/*
+!logs/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/annotated/
+!reports/annotated/.gitkeep
+!reports/contexts/
+!reports/contexts/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
 *.log
 
-# Large files — stored in /a/mm/data NOT in git
-data/images/
-data/reports/
-data/hf_cache/
-models/
+# Model weights — stored in /shared/local/data/a-group-automl/data/MIRA/hf_cache (NOT in git)
+data/
 *.faiss
 *.pt
 *.pth

@@ -18,7 +18,7 @@ from src.report_exporter import ReportExporter
 
 
 CONFIG_PATH = Path(__file__).parent.parent / "configs" / "default.yaml"
-RESULTS_DIR = Path("/a/mm/data/reports")
+RESULTS_DIR = Path("/a/mm/reports")
 
 
 class MIRAPipeline:

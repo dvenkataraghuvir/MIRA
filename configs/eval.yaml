@@ -37,11 +37,11 @@ fusion:
 
 report:
   formats: ["markdown", "json"]
-  output_dir: "/a/mm/data/reports/"
+  output_dir: "/a/mm/reports/"
 
 cache:
   hf_home: "/a/mm/data/hf_cache"
 
 eval:
   metrics: ["bertscore", "rouge", "hallucination_rate"]
-  reference_dir: "/a/mm/data/references/"
+  reference_dir: "/a/mm/reports/references/"

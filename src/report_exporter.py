@@ -10,7 +10,7 @@ from pathlib import Path
 from fpdf import FPDF  # type: ignore
 
 
-REPORT_DIR = Path("/a/mm/data/reports")
+REPORT_DIR = Path("/a/mm/reports")
 
 
 class ReportExporter:

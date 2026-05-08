@@ -37,7 +37,7 @@ fusion:
 
 report:
   formats: ["markdown", "json", "pdf"]
-  output_dir: "/a/mm/data/reports/"
+  output_dir: "/a/mm/reports/"
 
 cache:
   hf_home: "/a/mm/data/hf_cache"
