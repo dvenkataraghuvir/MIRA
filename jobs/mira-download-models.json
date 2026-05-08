@@ -1,0 +1,100 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "mira-download-models-001",
+    "labels": {
+      "app": "mira",
+      "task": "download-models"
+    }
+  },
+  "spec": {
+    "ttlSecondsAfterFinished": 86400,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "mira",
+          "task": "download-models"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "securityContext": {
+          "runAsUser": 1043,
+          "runAsGroup": 1376
+        },
+        "volumes": [
+          {
+            "name": "shm",
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "16Gi"
+            }
+          },
+          {
+            "name": "mira-code",
+            "hostPath": {
+              "path": "/shared/ssd/home/b-r-duvvuri/MIRA"
+            }
+          },
+          {
+            "name": "mira-data",
+            "hostPath": {
+              "path": "/shared/local/data/a-group-automl/data"
+            }
+          }
+        ],
+        "containers": [
+          {
+            "name": "mira-download",
+            "image": "abrainone/ai-linux:cu12.6.3-latest",
+            "command": ["/bin/bash", "-c"],
+            "args": [
+              "export HF_HOME=/a/mm/data/hf_cache && export TRANSFORMERS_CACHE=/a/mm/data/hf_cache && mkdir -p /a/mm/data/hf_cache && echo '=== Installing requirements ===' && pip install -r /a/mm/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126 --quiet && echo '=== Starting model downloads ===' && python /a/mm/scripts/download_models.py"
+            ],
+            "resources": {
+              "requests": {
+                "nvidia.com/gpu": "1",
+                "cpu": "4",
+                "memory": "30Gi"
+              },
+              "limits": {
+                "nvidia.com/gpu": "1",
+                "cpu": "16",
+                "memory": "60Gi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "shm",
+                "mountPath": "/dev/shm"
+              },
+              {
+                "name": "mira-code",
+                "mountPath": "/a/mm"
+              },
+              {
+                "name": "mira-data",
+                "mountPath": "/a/mm/data"
+              }
+            ],
+            "env": [
+              {
+                "name": "HF_HOME",
+                "value": "/a/mm/data/hf_cache"
+              },
+              {
+                "name": "TRANSFORMERS_CACHE",
+                "value": "/a/mm/data/hf_cache"
+              },
+              {
+                "name": "CUDA_VISIBLE_DEVICES",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

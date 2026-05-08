@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store
+wandb/
+logs/
+*.log
+
+# Large files — stored in /a/mm/data NOT in git
+data/images/
+data/reports/
+data/hf_cache/
+models/
+*.faiss
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Kubernetes secrets
+jobs/*.secret.json

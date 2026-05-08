@@ -1,0 +1,43 @@
+detection:
+  model: "rf-detr-l"
+  confidence_threshold: 0.35
+  device: "cuda"
+
+segmentation:
+  model: "facebook/sam2-hiera-large"
+  device: "cuda"
+
+classification:
+  model: "openai/clip-vit-large-patch14"
+  candidate_labels:
+    - "industrial component"
+    - "damaged surface"
+    - "normal condition"
+    - "mechanical part"
+    - "electronic component"
+    - "anomaly detected"
+
+vqa:
+  model: "Salesforce/blip2-opt-2.7b"
+  questions:
+    - "What objects are visible in this image?"
+    - "Is there any visible damage or anomaly?"
+    - "What is the condition of the main subject?"
+    - "What materials are present?"
+
+agent:
+  llm: "llava-hf/llava-1.5-7b-hf"
+  max_iterations: 5
+  temperature: 0.2
+  load_in_8bit: true
+
+fusion:
+  models: ["blip2", "llava"]
+  strategy: "llm_merge"
+
+report:
+  formats: ["markdown", "json", "pdf"]
+  output_dir: "/a/mm/data/reports/"
+
+cache:
+  hf_home: "/a/mm/data/hf_cache"
